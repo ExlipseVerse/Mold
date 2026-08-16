@@ -1,71 +1,219 @@
-# exlipse README
+# Mold
 
-This is the README for your extension "exlipse". After writing up a brief description, we recommend including the following sections.
+> A lightweight VS Code extension for creating projects from predefined templates.
+
+Mold lets you create a project structure in a few clicks. Choose a language, select a project architecture, give your project a name, and Mold generates the structure for you.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+* Create projects from predefined templates
+* Interactive project creation through the VS Code Command Palette
+* Multiple languages and project architectures
+* Customizable template structures
+* Automatically copies nested folders and files
+* Lightweight — no external project-generation service required
 
-For example if there is an image subfolder under your extension project workspace:
+## Supported Templates
 
-\!\[feature X\]\(images/feature-x.png\)
+### Python
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+* **Basic** — Simple Python project structure
+* **Backend** — General-purpose backend architecture
+* **FastAPI** — FastAPI-oriented backend structure
 
-## Requirements
+### Node.js
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+* **Basic** — Simple Node.js / TypeScript project
+* **Backend** — Structured backend architecture
+* **Express** — Express.js backend structure
 
-## Extension Settings
+### Rust
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+* **Basic** — Simple Rust application
+* **CLI** — Command-line application structure
+* **Backend** — Structured Rust backend architecture
+
+
+> Templates are continuously being expanded and improved.
+
+## Usage
+
+Open the Command Palette:
+
+```text
+Ctrl + Shift + P
+```
+
+Run:
+
+```text
+Project Maker: Create Project
+```
+
+Then:
+
+1. Select a language.
+2. Select a project structure.
+3. Enter a project name.
+4. Select the destination folder.
+5. Mold generates the project.
 
 For example:
 
-This extension contributes the following settings:
+```text
+Create Project
+      ↓
+Python
+      ↓
+FastAPI
+      ↓
+MyAPI
+      ↓
+~/Projects
+```
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+Produces:
 
-## Known Issues
+```text
+MyAPI/
+├── app/
+│   ├── api/
+│   ├── core/
+│   ├── models/
+│   ├── schemas/
+│   ├── services/
+│   └── main.py
+├── tests/
+├── .env.example
+├── .gitignore
+├── README.md
+└── pyproject.toml
+```
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+## How It Works
 
-## Release Notes
+Mold uses a simple template-based approach.
 
-Users appreciate release notes as you update your extension.
+Templates live inside the extension:
 
-### 1.0.0
+```text
+templates/
+├── Python/
+├── Node/
+├── Rust/
+└── Roblox/
+```
 
-Initial release of ...
+Each template contains the actual files and folders that should be generated.
 
-### 1.0.1
+For example:
 
-Fixed issue #.
+```text
+templates/
+└── Python/
+    └── Basic/
+        ├── src/
+        ├── tests/
+        ├── main.py
+        └── README.md
+```
 
-### 1.1.0
+When the user selects that template, Mold copies the template into the selected destination.
 
-Added features X, Y, and Z.
+This makes adding a new project structure simple: create a new template directory rather than modifying the generator itself.
 
----
+## Development
 
-## Following extension guidelines
+Clone the repository and install dependencies:
 
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
+```bash
+npm install
+```
 
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
+Compile the extension:
 
-## Working with Markdown
+```bash
+npm run compile
+```
 
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
+### Running in Development
 
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
+Open the project in VS Code and press:
 
-## For more information
+```text
+F5
+```
 
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
+This launches the **Extension Development Host**.
 
-**Enjoy!**
+Inside the development window, open the Command Palette and run:
+
+```text
+Project Maker: Create Project
+```
+
+### Running Tests
+
+Run:
+
+```bash
+npm test
+```
+
+## Project Structure
+
+```text
+Mold/
+├── src/
+│   ├── extension.ts
+│   ├── generate.ts
+│   ├── templates.ts
+│   └── test/
+│
+├── templates/
+│   ├── Python/
+│   ├── Node/
+│   ├── Rust/
+│   └── Roblox/
+│
+├── package.json
+├── tsconfig.json
+└── README.md
+```
+
+## Adding a Template
+
+Create a new directory under the appropriate language:
+
+```text
+templates/
+└── Python/
+    └── MyStructure/
+```
+
+Place the desired project files and directories inside it.
+
+Then register the template in `templates.ts`.
+
+The generator will copy the structure automatically.
+
+## Roadmap
+
+* [ ] More language templates
+* [ ] Custom user templates
+* [ ] Template variables
+* [ ] Better project-name validation
+* [ ] Git initialization option
+* [ ] Open generated project automatically
+* [ ] Template configuration
+* [ ] Template marketplace / remote templates
+
+## Contributing
+
+Contributions are welcome.
+
+If you have a useful project architecture that would work well as a Mold template, feel free to contribute a template or open an issue describing it.
+
+## License
+
+License information will be added before the first public release.
