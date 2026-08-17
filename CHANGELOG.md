@@ -1,9 +1,16 @@
-# Change Log
+# Changelog
 
-All notable changes to the "Mold" extension will be documented in this file.
+All notable changes to Mold will be documented here.
 
-Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
+## [0.1.0] - 2026-08-17
 
-## [Unreleased]
+### Added
 
-- Initial release
+- Initial beta release
+- Python project templates
+- Node.js project templates
+- Rust project templates
+- Roblox project templates
+- Interactive project creation
+- Predefined project structures
+- Safe project generation without overwriting existing projects

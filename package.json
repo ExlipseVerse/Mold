@@ -1,14 +1,30 @@
 {
-  "name": "Mold",
+  "name": "mold",
   "displayName": "Mold",
   "description": "Create projects instantly from customizable templates and predefined folder structures.",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "engines": {
     "vscode": "^1.125.0"
   },
   "categories": [
     "Other"
   ],
+  "keywords": [
+    "project",
+    "scaffolding",
+    "templates",
+    "generator",
+    "boilerplate",
+    "project structure"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ExlipseVerse/Mold.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ExlipseVerse/Mold/issues"
+  },
+  "homepage": "https://github.com/ExlipseVerse/Mold",
   "activationEvents": [],
   "main": "./dist/extension.js",
   "contributes": {
@@ -28,25 +44,27 @@
     "package": "npm run check-types && npm run lint && node esbuild.js --production",
     "compile-tests": "tsc -p . --outDir out",
     "watch-tests": "tsc -p . -w --outDir out",
-    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "pretest": "npm run compile-tests && npm run compile",
     "check-types": "tsc --noEmit",
     "lint": "eslint src",
     "test": "vscode-test"
   },
   "devDependencies": {
-    "@types/vscode": "^1.125.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "24.x",
-    "typescript-eslint": "^8.61.1",
-    "eslint": "^10.5.0",
+    "@types/vscode": "^1.125.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "@vscode/vsce": "^3.9.2",
     "esbuild": "^0.28.1",
+    "eslint": "^10.5.0",
     "npm-run-all": "^4.1.5",
     "typescript": "^6.0.3",
-    "@vscode/test-cli": "^0.0.15",
-    "@vscode/test-electron": "^3.0.0"
+    "typescript-eslint": "^8.61.1"
   },
   "overrides": {
     "diff": "^8.0.4",
     "serialize-javascript": "^7.0.6"
-  }
+  },
+  "license": "MIT"
 }

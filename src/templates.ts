@@ -1,5 +1,6 @@
 interface ProjectTemplate {
   label: string;
+  description: string;
   structure: SubTemplate[];
 }
 
@@ -11,6 +12,7 @@ interface SubTemplate {
 export const templates: ProjectTemplate[] = [
     {
         label: "Python",
+        description: "Create a Python project",
         structure: [
             {
                 name: "Basic",
@@ -29,6 +31,7 @@ export const templates: ProjectTemplate[] = [
 
     {
         label: "Node",
+        description: "Create a TS project",
         structure: [
             {
                 name: "Basic",
@@ -47,6 +50,7 @@ export const templates: ProjectTemplate[] = [
 
     {
         label: "Rust",
+        description: "Create a Rust project",
         structure: [
             {
                 name: "Basic",
@@ -62,11 +66,4 @@ export const templates: ProjectTemplate[] = [
             },
         ],
     },
-];
-
-
-export const languages: string[] = [
-    "Python",
-    "Rust",
-    "Node(TS)"
 ];
