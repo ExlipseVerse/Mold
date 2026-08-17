@@ -1,8 +1,9 @@
 {
-  "name": "mold",
-  "displayName": "Mold",
+  "name": "moldr",
+  "displayName": "Moldr",
   "description": "Create projects instantly from customizable templates and predefined folder structures.",
   "version": "0.1.0",
+  "publisher": "verse-dev",
   "engines": {
     "vscode": "^1.125.0"
   },
@@ -19,19 +20,19 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/ExlipseVerse/Mold.git"
+    "url": "https://github.com/ExlipseVerse/Moldr.git"
   },
   "bugs": {
-    "url": "https://github.com/ExlipseVerse/Mold/issues"
+    "url": "https://github.com/ExlipseVerse/Moldr/issues"
   },
-  "homepage": "https://github.com/ExlipseVerse/Mold",
+  "homepage": "https://github.com/ExlipseVerse/Moldr",
   "activationEvents": [],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "mold.createProject",
-        "title": "Mold: Create Project"
+        "command": "moldr.createProject",
+        "title": "Moldr: Create Project"
       }
     ]
   },

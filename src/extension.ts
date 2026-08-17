@@ -6,11 +6,11 @@ import { GenerateStructure } from './generate';
 export async function activate(context: vscode.ExtensionContext) {
 
 	//exectures once the extenstion runs
-	console.log('Mold is active!');
+	console.log('Moldr is active!');
 	const templatePath = vscode.Uri.joinPath(context.extensionUri, "templates");
 
 	//commands is registerd like this and we had to change the the command name to match this from package.json/contributors/commands
-	const disposable = vscode.commands.registerCommand('mold.createProject', async () => {
+	const disposable = vscode.commands.registerCommand('moldr.createProject', async () => {
 
 		//step1 get the language
 		const languages = templates.map(t => {
@@ -73,7 +73,7 @@ export async function activate(context: vscode.ExtensionContext) {
 				return undefined;
 			},
 		}); 
-		if (!prjName) { vscode.window.showInformationMessage('enter a project name to construct the structure'); return;}
+		if (!prjName) { vscode.window.showWarningMessage("Project name is required."); return;}
 
 		//get path to make the proeject on
 		const prjPath = await vscode.window.showOpenDialog({
@@ -84,7 +84,7 @@ export async function activate(context: vscode.ExtensionContext) {
 		});
 
 		if (!prjPath || prjPath.length === 0) {
-			vscode.window.showInformationMessage('select a path to construct the structure');
+			vscode.window.showInformationMessage('Project location was not selected.');
 			return;
 		};
 
